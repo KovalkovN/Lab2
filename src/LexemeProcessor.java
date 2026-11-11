@@ -26,12 +26,7 @@ public class LexemeProcessor {
         }
 
         Double[] realNumbers = numberList.toArray(new Double[0]);
-        Arrays.sort(realNumbers, new Comparator<Double>() {
-            @Override
-            public int compare(Double a, Double b) {
-                return Double.compare(a, b);
-            }
-        });
+        Arrays.sort(realNumbers, (a, b) -> Double.compare(a, b));
 
         SimpleDateFormat timeParser = new SimpleDateFormat("HH-mm");
         timeParser.setLenient(false);
@@ -61,12 +56,7 @@ public class LexemeProcessor {
         }
 
         String[] validTimes = validTimeList.toArray(new String[0]);
-        Arrays.sort(validTimes, new Comparator<String>() {
-            @Override
-            public int compare(String a, String b) {
-                return a.compareTo(b);
-            }
-        });
+        Arrays.sort(validTimes, (a, b) -> a.compareTo(b));
 
         String stringAfterInsert = insertRandomAfterNumber(source, tokens);
 
