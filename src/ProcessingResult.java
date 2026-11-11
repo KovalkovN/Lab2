@@ -2,18 +2,18 @@ import java.util.Arrays;
 
 public class ProcessingResult {
 
-    private final String[] tokensTokenizer;
-    private final String[] tokensRegexSplit;
-    private final Double[] realNumbers;
-    private final String[] validTimes;
-    private final String stringAfterInsert;
-    private final String removedSubstring;
-    private final String finalString;
-    private final String reversedOriginal;
-    private final String decimalNumbersString;
-    private final String currencyString;
-    private final String percentString;
-    private final String lastDelimiterInfo;
+    private String[] tokensTokenizer;
+    private String[] tokensRegexSplit;
+    private Double[] realNumbers;
+    private String[] validTimes;
+    private String stringAfterInsert;
+    private String removedSubstring;
+    private String finalString;
+    private String reversedOriginal;
+    private String decimalNumbersString;
+    private String currencyString;
+    private String percentString;
+    private String lastDelimiterInfo;
 
     public ProcessingResult(String[] tokensTokenizer,
                             String[] tokensRegexSplit,

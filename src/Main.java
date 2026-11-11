@@ -7,9 +7,9 @@ import java.io.InputStreamReader;
 
 public class Main {
 
-    private static final String OUTPUT_FILE = "output.txt";
-
     public static void main(String[] args) {
+        String outputFile = "output.txt";
+
         try (BufferedReader reader = new BufferedReader(new InputStreamReader(System.in))) {
             System.out.println("Введите первую строку (лексемы):");
             String line1 = reader.readLine();
@@ -37,10 +37,10 @@ public class Main {
             System.out.println("РЕЗУЛЬТАТ:");
             System.out.println(report);
 
-            saveToFile(OUTPUT_FILE, report);
+            saveToFile(outputFile, report);
 
-            System.out.println("Чтение сохраненного файла \"" + OUTPUT_FILE + "\":");
-            printFile(OUTPUT_FILE);
+            System.out.println("Чтение сохраненного файла \"" + outputFile + "\":");
+            printFile(outputFile);
 
         } catch (IOException e) {
             System.out.println("Ошибка ввода-вывода: " + e.getMessage());

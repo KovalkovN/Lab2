@@ -1,36 +1,8 @@
-import java.text.DateFormat;
-import java.text.DecimalFormat;
-import java.text.NumberFormat;
-import java.text.ParseException;
-import java.text.SimpleDateFormat;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Calendar;
-import java.util.Comparator;
-import java.util.Date;
-import java.util.Formatter;
-import java.util.List;
-import java.util.Locale;
-import java.util.Random;
-import java.util.StringTokenizer;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-import java.util.regex.PatternSyntaxException;
+import java.text.*;
+import java.util.*;
+import java.util.regex.*;
 
 public class LexemeProcessor {
-
-    private static final Pattern REAL_NUMBER_PATTERN = Pattern.compile("^-?\\d+\\.\\d+$");
-    private static final Pattern TIME_PATTERN = Pattern.compile("^\\d{2}-\\d{2}$");
-
-    private final SimpleDateFormat timeParser;
-    private final DateFormat timeFormatter;
-    private final Random random = new Random();
-
-    public LexemeProcessor() {
-        timeParser = new SimpleDateFormat("HH-mm");
-        timeParser.setLenient(false);
-        timeFormatter = new SimpleDateFormat("HH:mm");
-    }
 
     public ProcessingResult process(String source, String delimiters, String line3) {
         char[] delimChars = new char[delimiters.length()];
@@ -60,6 +32,10 @@ public class LexemeProcessor {
                 return Double.compare(a, b);
             }
         });
+
+        SimpleDateFormat timeParser = new SimpleDateFormat("HH-mm");
+        timeParser.setLenient(false);
+        DateFormat timeFormatter = new SimpleDateFormat("HH:mm");
 
         List<String> validTimeList = new ArrayList<>();
         for (String token : nonNumberTokens) {
@@ -204,17 +180,19 @@ public class LexemeProcessor {
     }
 
     public boolean isRealNumber(String token) {
-        Matcher matcher = REAL_NUMBER_PATTERN.matcher(token);
-        return matcher.matches();
+        Pattern pattern = Pattern.compile("^-?\\d+\\.\\d+$");
+        return pattern.matcher(token).matches();
     }
 
     public boolean isValidTime(String token) {
-        Matcher matcher = TIME_PATTERN.matcher(token);
-        if (!matcher.matches()) {
+        Pattern pattern = Pattern.compile("^\\d{2}-\\d{2}$");
+        if (!pattern.matcher(token).matches()) {
             return false;
         }
         try {
-            timeParser.parse(token);
+            SimpleDateFormat parser = new SimpleDateFormat("HH-mm");
+            parser.setLenient(false);
+            parser.parse(token);
             return true;
         } catch (ParseException e) {
             return false;
@@ -223,6 +201,7 @@ public class LexemeProcessor {
 
     public String insertRandomAfterNumber(String source, String[] tokens) {
         StringBuilder sb = new StringBuilder(source);
+        Random random = new Random();
         int randomVal = random.nextInt(100);
 
         String firstRealNumber = null;
