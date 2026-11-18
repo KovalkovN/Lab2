@@ -5,27 +5,27 @@ import java.util.regex.*;
 public class LexemeProcessor {
 
     public ProcessingResult process(String source, String delimiters, String line3) {
-        step4a_useGetChars(delimiters);
+        copyDelimitersToCharArray(delimiters);
 
-        String[] tokensFromTokenizer = step3_tokenizeWithTokenizer(source, delimiters);
-        String[] tokens = step3_splitWithRegex(source, delimiters);
+        String[] tokensFromTokenizer = tokenizeWithTokenizer(source, delimiters);
+        String[] tokens = splitWithRegex(source, delimiters);
 
-        Double[] realNumbers = step1_findRealNumbers(tokens);
-        String[] validTimes = step1_findAndValidateTimes(tokens);
+        Double[] realNumbers = findRealNumbers(tokens);
+        String[] validTimes = findAndValidateTimes(tokens);
 
-        String stringAfterInsert = step1_insertRandomNumber(source, tokens);
+        String stringAfterInsert = insertRandomNumber(source, tokens);
         StringBuilder working = new StringBuilder(stringAfterInsert);
-        String removedSubstring = step1_removeShortestSubstring(working, delimiters, line3);
+        String removedSubstring = removeShortestSubstring(working, delimiters, line3);
 
-        String finalString = step4a_formatFinalString(working);
-        String reversedOriginal = step4b_reverseString(source);
+        String finalString = formatFinalString(working);
+        String reversedOriginal = reverseString(source);
 
         Locale usLocale = Locale.US;
-        String decimalNumbersString = step10_formatDecimals(realNumbers);
-        String currencyString = step10_formatCurrency(realNumbers, usLocale);
-        String percentString = step10_formatPercent(realNumbers, usLocale);
+        String decimalNumbersString = formatDecimals(realNumbers);
+        String currencyString = formatCurrency(realNumbers, usLocale);
+        String percentString = formatPercent(realNumbers, usLocale);
 
-        String lastDelimiterInfo = step4a_findLastDelimiter(source, delimiters);
+        String lastDelimiterInfo = findLastDelimiter(source, delimiters);
 
         return new ProcessingResult(
                 tokensFromTokenizer,
@@ -43,7 +43,7 @@ public class LexemeProcessor {
         );
     }
 
-    public String[] step3_tokenizeWithTokenizer(String source, String delimiters) {
+    public String[] tokenizeWithTokenizer(String source, String delimiters) {
         StringTokenizer st = new StringTokenizer(source, delimiters);
         List<String> list = new ArrayList<>();
         while (st.hasMoreTokens()) {
@@ -52,7 +52,7 @@ public class LexemeProcessor {
         return list.toArray(new String[0]);
     }
 
-    public String[] step3_splitWithRegex(String source, String delimiters) {
+    public String[] splitWithRegex(String source, String delimiters) {
         String regex = "[" + Pattern.quote(delimiters) + "]+";
         String[] raw = source.split(regex);
         List<String> clean = new ArrayList<>();
@@ -64,7 +64,7 @@ public class LexemeProcessor {
         return clean.toArray(new String[0]);
     }
 
-    public Double[] step1_findRealNumbers(String[] tokens) {
+    public Double[] findRealNumbers(String[] tokens) {
         List<Double> numberList = new ArrayList<>();
         for (String token : tokens) {
             if (!token.isEmpty() && isRealNumber(token)) {
@@ -76,7 +76,7 @@ public class LexemeProcessor {
         return realNumbers;
     }
 
-    public String[] step1_findAndValidateTimes(String[] tokens) {
+    public String[] findAndValidateTimes(String[] tokens) {
         SimpleDateFormat timeParser = new SimpleDateFormat("HH-mm");
         timeParser.setLenient(false);
         DateFormat timeFormatter = new SimpleDateFormat("HH:mm");
@@ -112,7 +112,7 @@ public class LexemeProcessor {
         return validTimes;
     }
 
-    public String step1_insertRandomNumber(String source, String[] tokens) {
+    public String insertRandomNumber(String source, String[] tokens) {
         StringBuilder sb = new StringBuilder(source);
         Random random = new Random();
         int randomVal = random.nextInt(100);
@@ -136,7 +136,7 @@ public class LexemeProcessor {
         return sb.toString();
     }
 
-    public String step1_removeShortestSubstring(StringBuilder sb, String delimiters, String line3) {
+    public String removeShortestSubstring(StringBuilder sb, String delimiters, String line3) {
         String text = sb.toString();
         String shortest = null;
         int delStart = -1;
@@ -167,20 +167,20 @@ public class LexemeProcessor {
         return shortest;
     }
 
-    public String step4a_formatFinalString(StringBuilder working) {
+    public String formatFinalString(StringBuilder working) {
         return working.toString().replace("  ", " ").trim();
     }
 
-    public String step4b_reverseString(String source) {
+    public String reverseString(String source) {
         return new StringBuilder(source).reverse().toString();
     }
 
-    public void step4a_useGetChars(String delimiters) {
+    public void copyDelimitersToCharArray(String delimiters) {
         char[] delimChars = new char[delimiters.length()];
         delimiters.getChars(0, delimiters.length(), delimChars, 0);
     }
 
-    public String step4a_findLastDelimiter(String source, String delimiters) {
+    public String findLastDelimiter(String source, String delimiters) {
         int lastPos = -1;
         char lastChar = '\0';
         for (int i = 0; i < delimiters.length(); i++) {
@@ -197,7 +197,7 @@ public class LexemeProcessor {
         return String.format("последний встретившийся разделитель '%c' на позиции %d", lastChar, lastPos);
     }
 
-    public String step10_formatDecimals(Double[] realNumbers) {
+    public String formatDecimals(Double[] realNumbers) {
         if (realNumbers.length == 0) {
             return "(чисел нет)";
         }
@@ -212,7 +212,7 @@ public class LexemeProcessor {
         return sb.toString();
     }
 
-    public String step10_formatCurrency(Double[] realNumbers, Locale locale) {
+    public String formatCurrency(Double[] realNumbers, Locale locale) {
         if (realNumbers.length == 0) {
             return "(чисел нет)";
         }
@@ -227,7 +227,7 @@ public class LexemeProcessor {
         return sb.toString();
     }
 
-    public String step10_formatPercent(Double[] realNumbers, Locale locale) {
+    public String formatPercent(Double[] realNumbers, Locale locale) {
         if (realNumbers.length == 0) {
             return "(чисел нет)";
         }
