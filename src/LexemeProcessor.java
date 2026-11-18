@@ -172,41 +172,34 @@ public class LexemeProcessor {
     }
 
     public String removeShortestEndingWith(StringBuilder sb, String delimiters, String line3) {
-        if (line3 == null || line3.isEmpty()) {
-            return "(строка 3 пуста)";
-        }
-
         String text = sb.toString();
-        int bestStart = -1;
-        int bestEnd = -1;
-        int minLen = Integer.MAX_VALUE;
+        String shortest = null;
+        int delStart = -1;
+        int delEnd = -1;
 
-        int currentWordStart = 0;
+        int wordStart = 0;
+
         for (int i = 0; i < text.length(); i++) {
-            char ch = text.charAt(i);
+            char c = text.charAt(i);
 
-            if (delimiters.indexOf(ch) >= 0) {
-                currentWordStart = i + 1;
-                continue;
-            }
-
-            if (line3.indexOf(ch) >= 0) {
-                int len = i - currentWordStart + 1;
-                if (len < minLen) {
-                    minLen = len;
-                    bestStart = currentWordStart;
-                    bestEnd = i + 1;
+            if (delimiters.indexOf(c) != -1) {
+                wordStart = i + 1;
+            } else if (line3.indexOf(c) != -1) {
+                String sub = text.substring(wordStart, i + 1);
+                if (shortest == null || sub.length() < shortest.length()) {
+                    shortest = sub;
+                    delStart = wordStart;
+                    delEnd = i + 1;
                 }
             }
         }
 
-        if (bestStart == -1) {
-            return "(символы не найдены)";
+        if (shortest == null) {
+            return "(не найдено)";
         }
 
-        String removed = text.substring(bestStart, bestEnd);
-        sb.delete(bestStart, bestEnd);
-        return removed;
+        sb.delete(delStart, delEnd);
+        return shortest;
     }
 
     public String findLastDelimiterDiagnostics(String source, String delimiters) {
