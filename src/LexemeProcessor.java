@@ -8,6 +8,7 @@ public class LexemeProcessor {
         char[] delimChars = new char[delimiters.length()];
         delimiters.getChars(0, delimiters.length(), delimChars, 0);
 
+        String[] tokensFromTokenizer = tokenize(source, delimiters);
         String[] tokens = splitWithRegex(source, delimiters);
 
         List<Double> numberList = new ArrayList<>();
@@ -111,6 +112,7 @@ public class LexemeProcessor {
         String lastDelimiterInfo = findLastDelimiterDiagnostics(source, delimiters);
 
         return new ProcessingResult(
+                tokensFromTokenizer,
                 tokens,
                 realNumbers,
                 validTimes,
@@ -123,6 +125,15 @@ public class LexemeProcessor {
                 percentString,
                 lastDelimiterInfo
         );
+    }
+
+    public String[] tokenize(String source, String delimiters) {
+        StringTokenizer st = new StringTokenizer(source, delimiters);
+        List<String> list = new ArrayList<>();
+        while (st.hasMoreTokens()) {
+            list.add(st.nextToken());
+        }
+        return list.toArray(new String[0]);
     }
 
     public String[] splitWithRegex(String source, String delimiters) {
@@ -138,7 +149,7 @@ public class LexemeProcessor {
     }
 
     public boolean isRealNumber(String token) {
-        Pattern pattern = Pattern.compile("^-?\\d+\\.\\d+$");
+        Pattern pattern = Pattern.compile("^[+-]?\\d+\\.\\d+$");
         return pattern.matcher(token).matches();
     }
 

@@ -2,6 +2,7 @@ import java.util.Arrays;
 
 public class ProcessingResult {
 
+    private String[] tokensFromTokenizer;
     private String[] tokens;
     private Double[] realNumbers;
     private String[] validTimes;
@@ -14,7 +15,8 @@ public class ProcessingResult {
     private String percentString;
     private String lastDelimiterInfo;
 
-    public ProcessingResult(String[] tokens,
+    public ProcessingResult(String[] tokensFromTokenizer,
+                            String[] tokens,
                             Double[] realNumbers,
                             String[] validTimes,
                             String stringAfterInsert,
@@ -25,6 +27,7 @@ public class ProcessingResult {
                             String currencyString,
                             String percentString,
                             String lastDelimiterInfo) {
+        this.tokensFromTokenizer = tokensFromTokenizer;
         this.tokens = tokens;
         this.realNumbers = realNumbers;
         this.validTimes = validTimes;
@@ -36,6 +39,10 @@ public class ProcessingResult {
         this.currencyString = currencyString;
         this.percentString = percentString;
         this.lastDelimiterInfo = lastDelimiterInfo;
+    }
+
+    public String[] getTokensFromTokenizer() {
+        return tokensFromTokenizer;
     }
 
     public String[] getTokens() {
@@ -85,6 +92,7 @@ public class ProcessingResult {
     public String buildReport(String originalLine) {
         StringBuilder sb = new StringBuilder();
         sb.append(String.format("Исходная строка:                 \"%s\"%n", originalLine));
+        sb.append(String.format("Лексемы (StringTokenizer):       %s%n", Arrays.toString(tokensFromTokenizer)));
         sb.append(String.format("Лексемы (String.split с regex):  %s%n", Arrays.toString(tokens)));
         sb.append(String.format("Диагностика (String.lastIndexOf):%s%n", lastDelimiterInfo));
         sb.append(String.format("Вещественные числа (отсортированы): %s%n", decimalNumbersString));

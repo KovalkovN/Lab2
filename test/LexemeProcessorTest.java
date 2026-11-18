@@ -9,20 +9,23 @@ public class LexemeProcessorTest {
     private LexemeProcessor processor = new LexemeProcessor();
 
     @Test
-    void testSplitWithRegexSingleDelimiter() {
+    void testTokenizeSingleDelimiter() {
         ProcessingResult result = processor.process("3.14 hello 23-45", " ", "h");
+        assertArrayEquals(new String[]{"3.14", "hello", "23-45"}, result.getTokensFromTokenizer());
         assertArrayEquals(new String[]{"3.14", "hello", "23-45"}, result.getTokens());
     }
 
     @Test
-    void testSplitWithRegexMultipleDelimiters() {
+    void testTokenizeMultipleDelimiters() {
         ProcessingResult result = processor.process("3.14,, ;hello;23-45", ",; ", "h");
+        assertArrayEquals(new String[]{"3.14", "hello", "23-45"}, result.getTokensFromTokenizer());
         assertArrayEquals(new String[]{"3.14", "hello", "23-45"}, result.getTokens());
     }
 
     @Test
     void testRealNumberRecognition() {
         assertTrue(processor.isRealNumber("3.14"));
+        assertTrue(processor.isRealNumber("+3.14"));
         assertTrue(processor.isRealNumber("-7.5"));
         assertFalse(processor.isRealNumber("hello"));
         assertFalse(processor.isRealNumber("23-45"));
@@ -30,7 +33,7 @@ public class LexemeProcessorTest {
 
     @Test
     void testRealNumberExtractionAndSorting() {
-        ProcessingResult result = processor.process("99.9 3.14 -7.5", " ", "x");
+        ProcessingResult result = processor.process("99.9 +3.14 -7.5", " ", "x");
         assertArrayEquals(new Double[]{-7.5, 3.14, 99.9}, result.getRealNumbers());
     }
 
@@ -50,9 +53,9 @@ public class LexemeProcessorTest {
 
     @Test
     void testInsertRandomAfterRealNumber() {
-        ProcessingResult result = processor.process("3.14 hello", " ", "x");
-        assertTrue(result.getStringAfterInsert().startsWith("3.14 "));
-        assertTrue(result.getStringAfterInsert().length() > "3.14 hello".length());
+        ProcessingResult result = processor.process("+3.14 hello", " ", "x");
+        assertTrue(result.getStringAfterInsert().startsWith("+3.14 "));
+        assertTrue(result.getStringAfterInsert().length() > "+3.14 hello".length());
     }
 
     @Test
