@@ -60,7 +60,7 @@ public class LexemeProcessor {
         String stringAfterInsert = insertRandomAfterNumber(source, tokens);
 
         StringBuilder working = new StringBuilder(stringAfterInsert);
-        String removedSubstring = removeShortestEndingWith(working, line3);
+        String removedSubstring = removeShortestEndingWith(working, delimiters, line3);
 
         String finalString = working.toString().replace("  ", " ").trim();
         String reversedOriginal = new StringBuilder(source).reverse().toString();
@@ -171,21 +171,42 @@ public class LexemeProcessor {
         return sb.toString();
     }
 
-    public String removeShortestEndingWith(StringBuilder sb, String line3) {
+    public String removeShortestEndingWith(StringBuilder sb, String delimiters, String line3) {
         if (line3 == null || line3.isEmpty()) {
             return "(строка 3 пуста)";
         }
 
         String text = sb.toString();
+        int bestStart = -1;
+        int bestEnd = -1;
+        int minLen = Integer.MAX_VALUE;
+
+        int currentWordStart = 0;
         for (int i = 0; i < text.length(); i++) {
             char ch = text.charAt(i);
+
+            if (delimiters.indexOf(ch) >= 0) {
+                currentWordStart = i + 1;
+                continue;
+            }
+
             if (line3.indexOf(ch) >= 0) {
-                sb.delete(i, i + 1);
-                return String.valueOf(ch);
+                int len = i - currentWordStart + 1;
+                if (len < minLen) {
+                    minLen = len;
+                    bestStart = currentWordStart;
+                    bestEnd = i + 1;
+                }
             }
         }
 
-        return "(символы не найдены)";
+        if (bestStart == -1) {
+            return "(символы не найдены)";
+        }
+
+        String removed = text.substring(bestStart, bestEnd);
+        sb.delete(bestStart, bestEnd);
+        return removed;
     }
 
     public String findLastDelimiterDiagnostics(String source, String delimiters) {

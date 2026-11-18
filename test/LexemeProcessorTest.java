@@ -63,9 +63,9 @@ public class LexemeProcessorTest {
 
     @Test
     void testRemoveShortestEndingWith() {
-        ProcessingResult result = processor.process("hello", " ", "l");
-        assertEquals("l", result.getRemovedSubstring());
-        assertEquals("helo", result.getFinalString());
+        ProcessingResult result = processor.process("3.14 hello", " ", "l");
+        assertEquals("hel", result.getRemovedSubstring());
+        assertTrue(result.getFinalString().contains("lo"));
     }
 
     @Test
