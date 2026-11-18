@@ -116,46 +116,15 @@ public class LexemeProcessor {
     }
 
     public String[] splitWithRegex(String source, String delimiters) {
-        if (delimiters.length() == 1) {
-            String[] raw = source.split(Pattern.quote(delimiters));
-            List<String> clean = new ArrayList<>();
-            for (String s : raw) {
-                if (!s.isEmpty()) {
-                    clean.add(s);
-                }
+        String regex = "[" + Pattern.quote(delimiters) + "]+";
+        String[] raw = source.split(regex);
+        List<String> clean = new ArrayList<>();
+        for (String s : raw) {
+            if (!s.isEmpty()) {
+                clean.add(s);
             }
-            return clean.toArray(new String[0]);
         }
-
-        String naiveRegex = "[" + delimiters + "]+";
-        try {
-            Pattern.compile(naiveRegex);
-            String[] raw = source.split(naiveRegex);
-            List<String> clean = new ArrayList<>();
-            for (String s : raw) {
-                if (!s.isEmpty()) {
-                    clean.add(s);
-                }
-            }
-            return clean.toArray(new String[0]);
-        } catch (PatternSyntaxException e) {
-            StringBuilder safe = new StringBuilder();
-            for (int i = 0; i < delimiters.length(); i++) {
-                if (i > 0) {
-                    safe.append("|");
-                }
-                safe.append(Pattern.quote(String.valueOf(delimiters.charAt(i))));
-            }
-            String safeRegex = "(?:" + safe + ")+";
-            String[] raw = source.split(safeRegex);
-            List<String> clean = new ArrayList<>();
-            for (String s : raw) {
-                if (!s.isEmpty()) {
-                    clean.add(s);
-                }
-            }
-            return clean.toArray(new String[0]);
-        }
+        return clean.toArray(new String[0]);
     }
 
     public boolean isRealNumber(String token) {
@@ -208,31 +177,15 @@ public class LexemeProcessor {
         }
 
         String text = sb.toString();
-        int bestStart = -1;
-        int bestEnd = -1;
-        int minLen = Integer.MAX_VALUE;
-
-        for (int end = 1; end <= text.length(); end++) {
-            char ch = text.charAt(end - 1);
+        for (int i = 0; i < text.length(); i++) {
+            char ch = text.charAt(i);
             if (line3.indexOf(ch) >= 0) {
-                for (int start = 0; start < end; start++) {
-                    int len = end - start;
-                    if (len < minLen) {
-                        minLen = len;
-                        bestStart = start;
-                        bestEnd = end;
-                    }
-                }
+                sb.delete(i, i + 1);
+                return String.valueOf(ch);
             }
         }
 
-        if (bestStart == -1) {
-            return "(символы не найдены)";
-        }
-
-        String removed = text.substring(bestStart, bestEnd);
-        sb.delete(bestStart, bestEnd);
-        return removed;
+        return "(символы не найдены)";
     }
 
     public String findLastDelimiterDiagnostics(String source, String delimiters) {
