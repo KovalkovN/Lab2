@@ -65,7 +65,7 @@ public class LexemeProcessor {
         String finalString = working.toString().replace("  ", " ").trim();
         String reversedOriginal = new StringBuilder(source).reverse().toString();
 
-        Locale ruLocale = Locale.forLanguageTag("ru-RU");
+        Locale usLocale = Locale.US;
 
         DecimalFormat df = new DecimalFormat("#0.00");
         StringBuilder numSb = new StringBuilder();
@@ -77,7 +77,7 @@ public class LexemeProcessor {
         }
         String decimalNumbersString = numSb.length() == 0 ? "(чисел нет)" : numSb.toString();
 
-        NumberFormat currencyFormat = NumberFormat.getCurrencyInstance(ruLocale);
+        NumberFormat currencyFormat = NumberFormat.getCurrencyInstance(usLocale);
         StringBuilder currSb = new StringBuilder();
         for (int i = 0; i < realNumbers.length; i++) {
             if (i > 0) {
@@ -87,7 +87,7 @@ public class LexemeProcessor {
         }
         String currencyString = currSb.length() == 0 ? "(чисел нет)" : currSb.toString();
 
-        NumberFormat percentFormat = NumberFormat.getPercentInstance(ruLocale);
+        NumberFormat percentFormat = NumberFormat.getPercentInstance(usLocale);
         percentFormat.setMaximumFractionDigits(2);
         StringBuilder percSb = new StringBuilder();
         for (int i = 0; i < realNumbers.length; i++) {
