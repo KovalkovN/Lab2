@@ -6,24 +6,18 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class LexemeProcessorTest {
 
-    private final LexemeProcessor processor = new LexemeProcessor();
+    private LexemeProcessor processor = new LexemeProcessor();
 
     @Test
-    void testTokenizeSingleDelimiter() {
+    void testSplitWithRegexSingleDelimiter() {
         ProcessingResult result = processor.process("3.14 hello 23-45", " ", "h");
-        assertArrayEquals(new String[]{"3.14", "hello", "23-45"}, result.getTokensTokenizer());
+        assertArrayEquals(new String[]{"3.14", "hello", "23-45"}, result.getTokens());
     }
 
     @Test
-    void testTokenizeMultipleDelimiters() {
+    void testSplitWithRegexMultipleDelimiters() {
         ProcessingResult result = processor.process("3.14,, ;hello;23-45", ",; ", "h");
-        assertArrayEquals(new String[]{"3.14", "hello", "23-45"}, result.getTokensTokenizer());
-    }
-
-    @Test
-    void testRegexSplitMatchesTokenizer() {
-        ProcessingResult result = processor.process("3.14;7.5,12-30", ";,", "x");
-        assertArrayEquals(result.getTokensTokenizer(), result.getTokensRegexSplit());
+        assertArrayEquals(new String[]{"3.14", "hello", "23-45"}, result.getTokens());
     }
 
     @Test

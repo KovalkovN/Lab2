@@ -35,7 +35,7 @@ public class Main {
         String report = result.buildReport(line1);
 
         System.out.println();
-        System.out.println("РЕЗУЛЬТАТ:");
+        System.out.println("Результат:");
         System.out.println(report);
 
         saveToFile(outputFile, report);

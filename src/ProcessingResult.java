@@ -2,8 +2,7 @@ import java.util.Arrays;
 
 public class ProcessingResult {
 
-    private String[] tokensTokenizer;
-    private String[] tokensRegexSplit;
+    private String[] tokens;
     private Double[] realNumbers;
     private String[] validTimes;
     private String stringAfterInsert;
@@ -15,8 +14,7 @@ public class ProcessingResult {
     private String percentString;
     private String lastDelimiterInfo;
 
-    public ProcessingResult(String[] tokensTokenizer,
-                            String[] tokensRegexSplit,
+    public ProcessingResult(String[] tokens,
                             Double[] realNumbers,
                             String[] validTimes,
                             String stringAfterInsert,
@@ -27,8 +25,7 @@ public class ProcessingResult {
                             String currencyString,
                             String percentString,
                             String lastDelimiterInfo) {
-        this.tokensTokenizer = tokensTokenizer;
-        this.tokensRegexSplit = tokensRegexSplit;
+        this.tokens = tokens;
         this.realNumbers = realNumbers;
         this.validTimes = validTimes;
         this.stringAfterInsert = stringAfterInsert;
@@ -41,12 +38,8 @@ public class ProcessingResult {
         this.lastDelimiterInfo = lastDelimiterInfo;
     }
 
-    public String[] getTokensTokenizer() {
-        return tokensTokenizer;
-    }
-
-    public String[] getTokensRegexSplit() {
-        return tokensRegexSplit;
+    public String[] getTokens() {
+        return tokens;
     }
 
     public Double[] getRealNumbers() {
@@ -92,8 +85,7 @@ public class ProcessingResult {
     public String buildReport(String originalLine) {
         StringBuilder sb = new StringBuilder();
         sb.append(String.format("Исходная строка:                 \"%s\"%n", originalLine));
-        sb.append(String.format("Лексемы (StringTokenizer):       %s%n", Arrays.toString(tokensTokenizer)));
-        sb.append(String.format("Лексемы (String.split с regex):  %s%n", Arrays.toString(tokensRegexSplit)));
+        sb.append(String.format("Лексемы (String.split с regex):  %s%n", Arrays.toString(tokens)));
         sb.append(String.format("Диагностика (String.lastIndexOf):%s%n", lastDelimiterInfo));
         sb.append(String.format("Вещественные числа (отсортированы): %s%n", decimalNumbersString));
         sb.append(String.format("Числа как валюта (NumberFormat): %s%n", currencyString));

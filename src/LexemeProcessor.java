@@ -8,8 +8,7 @@ public class LexemeProcessor {
         char[] delimChars = new char[delimiters.length()];
         delimiters.getChars(0, delimiters.length(), delimChars, 0);
 
-        String[] tokens = tokenize(source, delimiters);
-        String[] tokensViaSplit = splitWithRegex(source, delimiters);
+        String[] tokens = splitWithRegex(source, delimiters);
 
         List<Double> numberList = new ArrayList<>();
         List<String> nonNumberTokens = new ArrayList<>();
@@ -103,7 +102,6 @@ public class LexemeProcessor {
 
         return new ProcessingResult(
                 tokens,
-                tokensViaSplit,
                 realNumbers,
                 validTimes,
                 stringAfterInsert,
@@ -115,15 +113,6 @@ public class LexemeProcessor {
                 percentString,
                 lastDelimiterInfo
         );
-    }
-
-    public String[] tokenize(String source, String delimiters) {
-        StringTokenizer st = new StringTokenizer(source, delimiters);
-        List<String> list = new ArrayList<>();
-        while (st.hasMoreTokens()) {
-            list.add(st.nextToken());
-        }
-        return list.toArray(new String[0]);
     }
 
     public String[] splitWithRegex(String source, String delimiters) {
