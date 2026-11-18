@@ -67,36 +67,46 @@ public class LexemeProcessor {
 
         Locale usLocale = Locale.US;
 
-        DecimalFormat df = new DecimalFormat("#0.00");
-        StringBuilder numSb = new StringBuilder();
-        for (int i = 0; i < realNumbers.length; i++) {
-            if (i > 0) {
-                numSb.append("; ");
-            }
-            numSb.append(df.format(realNumbers[i]));
-        }
-        String decimalNumbersString = numSb.length() == 0 ? "(чисел нет)" : numSb.toString();
+        String decimalNumbersString;
+        String currencyString;
+        String percentString;
 
-        NumberFormat currencyFormat = NumberFormat.getCurrencyInstance(usLocale);
-        StringBuilder currSb = new StringBuilder();
-        for (int i = 0; i < realNumbers.length; i++) {
-            if (i > 0) {
-                currSb.append("; ");
+        if (realNumbers.length == 0) {
+            decimalNumbersString = "(чисел нет)";
+            currencyString = "(чисел нет)";
+            percentString = "(чисел нет)";
+        } else {
+            DecimalFormat df = new DecimalFormat("#0.00");
+            StringBuilder numSb = new StringBuilder();
+            for (int i = 0; i < realNumbers.length; i++) {
+                if (i > 0) {
+                    numSb.append("; ");
+                }
+                numSb.append(df.format(realNumbers[i]));
             }
-            currSb.append(currencyFormat.format(realNumbers[i]));
-        }
-        String currencyString = currSb.length() == 0 ? "(чисел нет)" : currSb.toString();
+            decimalNumbersString = numSb.toString();
 
-        NumberFormat percentFormat = NumberFormat.getPercentInstance(usLocale);
-        percentFormat.setMaximumFractionDigits(2);
-        StringBuilder percSb = new StringBuilder();
-        for (int i = 0; i < realNumbers.length; i++) {
-            if (i > 0) {
-                percSb.append("; ");
+            NumberFormat currencyFormat = NumberFormat.getCurrencyInstance(usLocale);
+            StringBuilder currSb = new StringBuilder();
+            for (int i = 0; i < realNumbers.length; i++) {
+                if (i > 0) {
+                    currSb.append("; ");
+                }
+                currSb.append(currencyFormat.format(realNumbers[i]));
             }
-            percSb.append(percentFormat.format(realNumbers[i] / 100.0));
+            currencyString = currSb.toString();
+
+            NumberFormat percentFormat = NumberFormat.getPercentInstance(usLocale);
+            percentFormat.setMaximumFractionDigits(2);
+            StringBuilder percSb = new StringBuilder();
+            for (int i = 0; i < realNumbers.length; i++) {
+                if (i > 0) {
+                    percSb.append("; ");
+                }
+                percSb.append(percentFormat.format(realNumbers[i] / 100.0));
+            }
+            percentString = percSb.toString();
         }
-        String percentString = percSb.length() == 0 ? "(чисел нет)" : percSb.toString();
 
         String lastDelimiterInfo = findLastDelimiterDiagnostics(source, delimiters);
 
